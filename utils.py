@@ -1,7 +1,6 @@
 # -*- coding:utf-8 -*-
 
 import torch
-import torch.backends.cudnn as cudnn
 from sklearn.metrics import confusion_matrix
 from scipy.io import loadmat
 import numpy as np

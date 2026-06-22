@@ -19,11 +19,11 @@ parser.add_argument('--learning_rate', type=float, default=1e-4, help='learning 
 parser.add_argument('--gamma', type=float, default=0.9, help='gamma')
 parser.add_argument('--weight_decay', type=float, default=0, help='weight_decay')
 parser.add_argument('--cuda', type=int, default=0, help="Specify CUDA device (defaults to -1, which learns on CPU)")
-parser.add_argument('--dataset', choices=['Augsburg_City', 'Beijing', 'Houston'], default='Houston', help='dataset to use')
-parser.add_argument('--num_classes', choices=[13, 13, 15], default=15, help='number of classes')
+parser.add_argument('--dataset', choices=['Augsburg_City', 'Beijing', 'Houston'], default='Beijing', help='dataset to use')
+parser.add_argument('--num_classes', choices=[13, 13, 15], default=13, help='number of classes')
 parser.add_argument('--flag_test', choices=['test', 'train', 'pretrain'], default='train', help='testing mark')
 parser.add_argument('--batch_size', type=int, default=64, help='number of batch size')
-parser.add_argument('--patch_size', type=int, default=9, help='number of patch size')
+parser.add_argument('--patch_size', type=int, default=11, help='number of patch size')
 
 args = parser.parse_args()
 DEVICE = get_device(args.cuda)
@@ -176,8 +176,7 @@ def train(model, train_loader, loss_cal, optimizer):
         optimizer.zero_grad()
 
         y_pred_1 = model(X1, X2, X3)
-        loss_1 = loss_cal(y_pred_1, y.long())
-        loss = loss_1
+        loss = loss_cal(y_pred_1, y.long())
 
         loss.backward()
         optimizer.step()
@@ -207,8 +206,7 @@ def test(model, test_loader, loss_cal):
         y = y.to(DEVICE)
 
         y_pred_1 = model(X1, X2, X3)
-        loss_1 = loss_cal(y_pred_1, y.long())
-        loss = loss_1
+        loss = loss_cal(y_pred_1, y.long())
 
         y_pred_1 = softmax(y_pred_1)
 
